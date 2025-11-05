@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Experiment 8 - Classification Comparison</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="container">
+  <header><h1>Experiment 8: Classification Comparison</h1></header>
+  <div class="card">
+    <h2>Aim</h2>
+    <p>Compare multiple classification algorithms (accuracy, precision, recall) on Iris dataset.</p>
+    <h2>Theory</h2>
+    <p>This experiment compares multiple classification algorithms (Logistic Regression, Decision Tree, Random Forest, SVM, KNN) using evaluation metrics such as accuracy, precision, and recall. Accuracy measures the overall correctness of predictions, while precision and recall focus on positive-class performance—the former quantifies correctness among predicted positives and the latter quantifies coverage of actual positives. F1-score combines precision and recall into a single metric when class imbalance exists.<br><br>Comparative evaluation helps choose the best model for a specific dataset and objectives; different algorithms have trade-offs in bias vs variance, interpretability, computational cost, and sensitivity to data preprocessing. Cross-validation and grid search are common practices to estimate generalization performance and tune hyperparameters.</p>
+    <h2>Python Code</h2>
+    <p>The full executable Python script for this experiment is available at <code>code/expt8.py</code>.</p>
+    <pre># expt8.py - Compare classifiers (Logistic, DT, RF, SVM, KNN) on Iris
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn import datasets
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score, precision_score, recall_score
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.svm import SVC
+from sklearn.neighbors import KNeighborsClassifier
+import os
+os.makedirs('images', exist_ok=True)
+iris = datasets.load_iris(); X = iris.data; y = iris.target
+scaler = StandardScaler(); X = scaler.fit_transform(X)
+X_train,X_test,y_train,y_test = train_test_split(X,y,test_size=0.3,random_state=42,stratify=y)
+models = {'Logistic': LogisticRegression(max_iter=200),'DecisionTree': DecisionTreeClassifier(),'RandomForest': RandomForestClassifier(),'SVM': SVC(),'KNN': KNeighborsClassifier()}
+results = []
+for name, m in models.items():
+    m.fit(X_train,y_train)
+    y_pred = m.predict(X_test)
+    results.append([name, accuracy_score(y_test,y_pred), precision_score(y_test,y_pred,average='macro'), recall_score(y_test,y_pred,average='macro')])
+df = pd.DataFrame(results, columns=['Model','Accuracy','Precision','Recall'])
+print(df)
+df.to_csv('images/expt8_results.csv', index=False)
+plt.figure(figsize=(8,4)); df.set_index('Model')['Accuracy'].plot(kind='bar', ylim=(0,1)); plt.title('Model Accuracy Comparison'); plt.ylabel('Accuracy'); plt.savefig('images/expt8_plot.png')
+print("Saved images/expt8_plot.png and images/expt8_results.csv")
+</pre>
+    <h2>Output & Graph</h2>
+    <img src="images/expt8_plot.png" alt="Experiment 8 Graph" width="700">
+    <p class="caption">Accuracy comparison of classifiers (bar chart).</p>
+  </div>
+  <div class="footer"><p>Return to <a href="index.html">Home</a></p></div>
+</div>
+</body>
+</html>

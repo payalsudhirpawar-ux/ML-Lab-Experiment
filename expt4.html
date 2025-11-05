@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Experiment 4 - Logistic Regression</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="container">
+  <header><h1>Experiment 4: Logistic Regression</h1></header>
+  <div class="card">
+    <h2>Aim</h2>
+    <p>Build logistic regression classifier to predict binary outcome (pass/fail).</p>
+    <h2>Theory</h2>
+    <p>Logistic regression is a supervised classification algorithm used when the response variable is categorical (commonly binary). Instead of predicting a continuous value, logistic regression models the probability of a class using the logistic (sigmoid) function σ(z)=1/(1+e^{-z}), where z is a linear combination of input features. The decision boundary arises by thresholding this probability (commonly at 0.5) to assign class labels.<br><br>Model training maximizes the likelihood (or minimizes log-loss) and often uses regularization to prevent overfitting. Logistic regression provides interpretable coefficients (log-odds) and works well when the classes are linearly separable in feature space; for non-linear boundaries, feature transformations or other classifiers may be more appropriate.</p>
+    <h2>Python Code</h2>
+    <p>The full executable Python script for this experiment is available at <code>code/expt4.py</code>.</p>
+    <pre># expt4.py - Logistic Regression demo
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, classification_report
+import os
+os.makedirs('images', exist_ok=True)
+X = np.array([[1],[2],[3],[4],[5],[6],[7],[8],[9],[10]])
+y = np.array([0,0,0,0,1,1,1,1,1,1])
+X_train,X_test,y_train,y_test = train_test_split(X,y,test_size=0.2,random_state=42)
+model = LogisticRegression(); model.fit(X_train,y_train)
+y_pred = model.predict(X_test)
+print("Accuracy:", accuracy_score(y_test,y_pred)); print(classification_report(y_test,y_pred))
+xx = np.linspace(0,11,200).reshape(-1,1)
+probs = model.predict_proba(xx)[:,1]
+plt.figure(figsize=(6,4)); plt.scatter(X, y, label='Data'); plt.plot(xx, probs, color='red', label='Predicted probability')
+plt.xlabel('Study Hours'); plt.ylabel('P(pass)'); plt.title('Logistic Regression'); plt.legend(); plt.savefig('images/expt4_plot.png')
+print("Saved images/expt4_plot.png")
+</pre>
+    <h2>Output & Graph</h2>
+    <img src="images/expt4_plot.png" alt="Experiment 4 Graph" width="700">
+    <p class="caption">Sigmoid curve showing pass probability vs study hours.</p>
+  </div>
+  <div class="footer"><p>Return to <a href="index.html">Home</a></p></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Experiment 2 - Simple Linear Regression</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="container">
+  <header><h1>Experiment 2: Simple Linear Regression</h1></header>
+  <div class="card">
+    <h2>Aim</h2>
+    <p>Implement simple linear regression to model relationship between years of experience and salary.</p>
+    <h2>Theory</h2>
+    <p>Simple linear regression models the relationship between a scalar dependent variable and a single independent variable by fitting a straight line (ŷ = a + b x) that minimizes the sum of squared residuals (Ordinary Least Squares). The slope (b) indicates the rate of change of the dependent variable with respect to the independent variable, and the intercept (a) represents the expected value when the independent variable is zero. Model performance is typically measured using metrics such as Mean Squared Error (MSE) and the coefficient of determination (R²).<br><br>Linear regression assumes linearity, independence of errors, homoscedasticity (constant variance of errors), and normally distributed residuals. Violations of these assumptions can degrade model performance, and remedies include feature engineering, transformation of variables, or using more robust regression techniques.</p>
+    <h2>Python Code</h2>
+    <p>The full executable Python script for this experiment is available at <code>code/expt2.py</code>.</p>
+    <pre># expt2.py - Simple Linear Regression example
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error, r2_score
+import matplotlib.pyplot as plt
+import os
+os.makedirs('images', exist_ok=True)
+data = {'YearsExperience':[1,2,3,4,5,6,7,8,9,10],'Salary':[35000,40000,45000,50000,60000,65000,70000,75000,80000,85000]}
+df = pd.DataFrame(data)
+X = df[['YearsExperience']]; y = df['Salary']
+X_train,X_test,y_train,y_test = train_test_split(X,y,test_size=0.2,random_state=42)
+model = LinearRegression(); model.fit(X_train,y_train)
+y_pred = model.predict(X_test)
+print("Intercept:", model.intercept_); print("Coefficient:", model.coef_)
+print("MSE:", mean_squared_error(y_test,y_pred)); print("R2:", r2_score(y_test,y_pred))
+plt.figure(figsize=(6,4))
+plt.scatter(X, y, color='blue', label='Data')
+plt.plot(X, model.predict(X), color='red', label='Regression line')
+plt.xlabel('YearsExperience'); plt.ylabel('Salary'); plt.title('Simple Linear Regression')
+plt.legend(); plt.savefig('images/expt2_plot.png')
+print("Saved images/expt2_plot.png")
+</pre>
+    <h2>Output & Graph</h2>
+    <img src="images/expt2_plot.png" alt="Experiment 2 Graph" width="700">
+    <p class="caption">Regression line showing YearsExperience vs Salary.</p>
+  </div>
+  <div class="footer"><p>Return to <a href="index.html">Home</a></p></div>
+</div>
+</body>
+</html>
